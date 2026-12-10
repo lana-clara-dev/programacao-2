@@ -1,0 +1,130 @@
+# Programação II
+Nome: Lana Clara
+Turma: Mod II, Técnico em Desenvolvimento de Sistemas, IFSC
+Aqui estão os códigos que desenvolvi na disciplina.
+
+
+# primeiro código
+
+print("===== Estoque =====")
+
+estoque = {}
+
+while True:
+
+    print()
+
+    print("========== MENU ==========")
+
+    print("1 | Criar ")
+
+    print("2 | Inserir")
+
+    print("3 | Alterar")
+
+    print("4 | Ler")
+
+    print("5 | Deletar")
+
+    print("6 | Percorrer")
+
+    print("7 | Soma Total")
+
+    print("0 | Sair")
+
+    print("==========================")
+
+    op = input("Digite a opção: ")
+
+    # ----- 1 | Criar -----
+
+    if op == "1":
+
+        estoque = {}
+
+        for i in range(3):
+            produto = input("Digite o Produto: ")
+            quantidade = int(input("Digite a Quantidade: "))
+            estoque[produto] = quantidade
+
+    # ----- 2 | Inserir -----
+
+    elif op == "2":
+
+        print("Insira um Produto. ")
+
+        produto = input("Digite um novo produto: ")
+        quantidade = int(input("Digite a quantidade: "))
+
+        estoque[produto] = quantidade
+
+        print(estoque)
+
+    # ----- 3 | Alterar -----
+
+    elif op == "3":
+
+        print("Alterar um Produto. ")
+
+        produto = input("Digite o produto: ")
+        quantidade = int(input("Digite a nova quantidade: "))
+
+        estoque[produto] = quantidade
+
+        print(estoque)
+
+    # ----- 4 | Ler -----
+
+    elif op == "4":
+
+        ler_produto = input("Digite um produto: ")
+
+        if ler_produto in estoque:
+            print(f"Produto: {ler_produto}")
+            print(f"Quantidade: {estoque[ler_produto]}")
+
+        else:
+            print("Produto não encontrado no estoque.")
+
+    # ----- 5 | Deletar -----
+
+    elif op == "5":
+
+        print("Deletar")
+
+        produto = input("Escolha um produto para deletar: ")
+
+        quantidade_removida = estoque.pop(produto, 0)
+
+        print("Quantidade removida:", quantidade_removida)
+
+    # ----- 6 | Percorrer -----
+
+    elif op == "6":
+
+        for produto, quantidade in estoque.items():
+            print(f"Produto: {produto} | Quantidade: {quantidade}")
+
+        for produto, quantidade in estoque.items():
+            if quantidade >= 10:
+                print(produto, "Estoque Cheio")
+
+    elif op == "7":
+
+        soma_total = sum(estoque.values())
+
+        print("Quantidade total de produtos:", soma_total)
+
+    # ----- 0 | Sair -----
+
+    elif op == "0":
+
+        print("Encerrando o programa.")
+
+        break
+
+    # ----- Opção inexistente -----
+
+    else:
+
+        print("Opção inválida. Escolha uma opção do menu.")
