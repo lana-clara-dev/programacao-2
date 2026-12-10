@@ -1,0 +1,117 @@
+# Programação II
+Nome: Lana Clara
+Turma: mod II, Técnico em Desenvolvimento de Sistemas, IFSC
+Aqui estão os códigos que desenvolvi na disciplina.
+
+var matriz = [
+  [15, 40, 75],
+  [55, 85, 30],
+  [90, 10, 45]
+];
+
+
+função soma_diagonal_principal(matriz) {
+  
+  var soma = matriz[0][0] + matriz[1][1] + matriz[2][2];
+
+retorna soma;
+}
+
+
+função soma_diagonal_secundaria(matriz){
+    
+    var soma = matriz[0][2] + matriz[1][1] + matriz[2][0];
+    
+retorna soma;
+}
+
+função soma_linha(matriz) {
+  
+  var linha_1 = matriz[0][0] + matriz[0][1] + matriz[0][2];
+  var linha_2 = matriz[1][0] + matriz[1][1] + matriz[1][2];
+  var linha_3 = matriz[2][0] + matriz[2][1] + matriz[2][2];
+
+  escreva('Linha 1: ' + texto(linha_1));
+  escreva('Linha 2: ' + texto(linha_2));
+  escreva('Linha 3: ' + texto(linha_3));
+}
+
+
+função soma_coluna(matriz){
+
+    var coluna_1 = matriz[0][0] + matriz[1][0] + matriz[2][0];
+    var coluna_2 = matriz[0][1] + matriz[1][1] + matriz[2][1];
+    var coluna_3 = matriz[0][2] + matriz[1][2] + matriz[2][2];
+  
+    escreva('Coluna 1: ' + texto(coluna_1));
+    escreva('Coluna 2: ' + texto(coluna_2));
+    escreva('Coluna 3: ' + texto(coluna_3));
+}
+
+função soma_total(){
+
+    var soma = matriz[0][0] + matriz[0][1] + matriz[0][2]
+             + matriz[1][0] + matriz[1][1] + matriz[1][2] 
+             + matriz[2][0] + matriz[2][1] + matriz[2][2];
+
+retorna soma;
+}
+
+função media_total(matriz){
+
+    var soma = matriz[0][0] + matriz[0][1] + matriz[0][2]
+             + matriz[1][0] + matriz[1][1] + matriz[1][2] 
+             + matriz[2][0] + matriz[2][1] + matriz[2][2];
+
+    var media = soma / 9;
+
+retorna soma / 9;
+}
+
+var opção = 1;
+
+escreva('===== MENU DE OPERACOES =====');
+escreva('1 - Soma da diagonal principal');
+escreva('2 - Soma da diagonal secundaria');
+escreva('3 - Soma dos elementos de cada linha');
+escreva('4 - Soma dos elementos de cada coluna');
+escreva('5 - Soma de todos os elementos');
+escreva('6 - Media de todos os elementos');
+escreva('0 - Sair');
+
+
+se (opção == 1) {
+escreva('Soma da diagonal principal:');
+escreva(soma_diagonal_principal(matriz));
+}
+
+se (opção == 2) {
+escreva('Soma da diagonal secundaria:');
+escreva(soma_diagonal_secundaria(matriz));
+}
+
+se (opção == 3) {
+soma_linhas(matriz);
+}
+
+se (opção == 4) {
+soma_colunas(matriz);
+}
+
+se (opção == 5) {
+escreva('Soma de todos os elementos:');
+escreva(soma_total(matriz));
+}
+
+se (opção == 6) {
+escreva('Media de todos os elementos:');
+escreva(media_total(matriz));
+}
+
+se (opção == 0) {
+escreva('Programa encerrado!');
+}
+
+se (opção < 0 ou opção > 6) {
+escreva('Opcao invalida!');
+} - código de programação arrumado
