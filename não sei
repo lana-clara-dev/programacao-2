@@ -1,0 +1,33 @@
+# Programação II
+Nome: Lana Clara
+Turma: Mod II, Técnico em Desenvolvimento de Sistemas, IFSC
+Aqui estão os códigos que desenvolvi na disciplina.
+
+
+turma = [" Katnnis ", " Peeta ", " Hymacint ", " Lucy Gray "]
+
+cursos = set()
+lista_curso = ["TDS", "SER"]
+
+for curso in lista_curso:
+    cursos.add(curso)
+print("Set de cursos: ", cursos)
+
+materias_preferidas_I = {"História", "Artes", "Programação", "Matemática", "Português"}
+print("Conjuntos - set - inicial de Matérias: ", materias_preferidas_I)
+
+materias_preferidas_I.discard("História")
+
+print("Set de Matérias após o discard: ", materias_preferidas_I)
+
+materias_preferidas_II = {"Geografia", "Filosofia", "Sociologia", "Programação", "Artes"}
+
+intersecção = materias_preferidas_I & materias_preferidas_II
+união = materias_preferidas_I | materias_preferidas_II
+diferença = materias_preferidas_I - materias_preferidas_II
+
+print("Matérias Turma I: ", materias_preferidas_I)
+print("Matérias Turma II: ", materias_preferidas_II)
+print("Matérias em Comum: ", intersecção)
+print("Matérias Diferentes: ", diferença)
+print("Todas as Matérias: ", união)
