@@ -1,0 +1,193 @@
+print("===== Matriz 3 x 3 =====")
+
+matriz = []
+
+while True:
+
+    print()
+
+    print("========== MENU ==========")
+
+    print("1 | Preencher ")
+
+    print("2 | Mostrar")
+
+    print("3 | Buscar")
+
+    print("4 | Alterar")
+
+    print("5 | Deletar")
+
+    print("6 | Soma Diagonal Principal")
+
+    print("7 | Soma Diagonal Secundaria")
+    
+    print("8 | Soma duas Diagonais")
+
+    print("0 | Sair")
+
+    print("==========================")
+
+    op = input("Digite a opção: ")
+
+
+
+    # ----- 1 | Preencher -----
+
+    if op == "1":
+        matriz = []
+
+        for i in range(3):
+            linha = []
+
+            for j in range(3):
+                x = int(input("Digite um número: "))
+                linha.append(x)
+
+            matriz.append(linha)
+        
+
+    # ----- 2 | Mostrar -----
+
+    elif op == "2":
+        
+        if len(matriz) == 0:
+           
+            print("Preencha a matriz primeiro.")
+        
+        else:
+            for linha in matriz:
+            
+                print(linha)
+
+    # ----- 3 | Buscar -----
+
+    elif op == "3":
+        
+        if len(matriz) != 3:
+            print("Preencha a matriz primeiro.")
+
+        else:
+            
+            i = int(input("Digite a linha: "))
+            j = int(input("Digite a coluna: "))
+
+            print(f"Número escolhido: {matriz[i][j]}")
+
+
+    # ----- 4 | Alterar -----
+
+    elif op == "4":
+        
+        i = int(input("Digite a linha: "))
+        j = int(input("Digite a coluna: "))
+        x = int(input("Digite um novo número: "))
+        
+        matriz[i][j] = x
+        
+        for linha in matriz:
+            
+                print(linha)
+
+    # ----- 5 | Deletar -----
+
+    elif op == "5":
+        
+        i = int(input("Digite a linha: "))
+        j = int(input("Digite a coluna: "))
+        
+        matriz[i][j] = None
+            
+        for linha in matriz:
+            print(linha)
+        
+
+    # ----- 6 | Soma Diagonal Principal -----
+
+    elif op == "6":
+
+        soma_principal = 0
+        
+        for i in range(3):
+            
+            if matriz[i][i] is not None:
+            
+                soma_principal += matriz[i][i]
+            
+        print(f"Soma D. principal = {soma_principal}")
+
+
+    # ----- 7 | Soma Diagonal Secundaria -----
+
+    elif op == "7":
+        
+        soma_secundaria = 0
+        
+        for i in range(3):
+            
+            if matriz[i][i] is not None:
+            
+                soma_secundaria += matriz[i][2 - i]
+            
+        print(f"Soma D. Secundaria = {soma_secundaria}")
+        
+    elif op == "8":
+
+        soma_diagonais = 0
+        
+        soma_diagonais = soma_principal + soma_secundaria
+        
+        print(f"Soma duas Diagonais = {soma_diagonais}")
+        
+
+    # ----- 0 | Sair -----
+
+    elif op == "0":
+
+        print("Encerrando o programa.")
+
+        break
+
+
+
+    # ----- Opção inexistente -----
+
+    else:
+
+        print("Opção inválida. Escolha uma opção do menu.")
+
+
+
+
+
+print("===== Matriz 11 x 11 =====")
+
+matriz = []
+
+for i in range(11):
+    linha = []
+
+    for j in range(11):
+        linha.append(0)
+
+    matriz.append(linha)
+        
+
+matriz[0][0] = "X"
+
+for j in range(1 , 11):
+    matriz[0][j] = j
+    
+for i in range(1, 11):
+    matriz[i][0] = i
+    
+for i in range(1, 11):
+    for j in range(1, 11):
+        matriz[i][j] = matriz[i][0] * matriz[0][j]
+        
+for linha in matriz:
+    for l in linha:
+        
+        print(str(l).ljust(4), end="")
+        
+    print()

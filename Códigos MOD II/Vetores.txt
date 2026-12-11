@@ -1,0 +1,341 @@
+1° Gere um vetor de 20 números aleatórios e encontre o menor elemento e a posição dele.
+ 
+//1.
+
+var vetor = [];
+var posicao;
+
+para (var i = 0; i < 20; i = i + 1){
+    vetor[i] = aleatório_entre(0, 100);
+
+}
+escreva(vetor);
+var menor = vetor[0];
+
+para (i = 0; i < 20; i = i + 1){
+  se(vetor[i] < menor){
+  
+  menor = vetor[i];
+  posicao = i;
+  }
+}
+
+escreva("Menor: " + texto(menor));
+escreva("Posição: " + texto(posicao)); 
+
+
+2° Gere um vetor de 20 números e conte quantos valores pares existem nele.
+
+//2.
+
+var vetor = []; 
+var quantidade_par = 0;
+
+para (var i = 0; i < 20; i = i + 1){
+
+  vetor[i] = aleatório_entre(0, 100);
+}
+
+escreva(vetor);
+
+para (var i = 0; i < 20; i = i + 1){
+
+  se (vetor[i] % 2 == 0){
+  
+  quantidade_par = quantidade_par +1;
+  
+    escreva(vetor[i]);
+    }
+   
+}
+escreva("Quantidade de pares: " + texto(quantidade_par));
+
+
+3° Gere um vetor de 10 números e mostre-o ordenado em ordem crescente.
+
+var vetor = [];
+var auxiliar = 0;
+var i = 0;
+var j = 0;
+
+para (i = 0; i < 10; i = i + 1){
+    vetor[i] = aleatório_entre(0, 100);
+}
+
+escreva(vetor);
+
+para (i = 0; i < 10; i = i + 1){
+  
+    para (j = 0; j < 10; j = j + 1) {
+    
+        se (vetor[i] < vetor[j]) {
+        
+            auxiliar = vetor[i];
+            
+            vetor[i] = vetor[j];
+            
+            vetor[j] = auxiliar;
+        }
+    }
+}
+
+escreva(vetor);
+
+
+4° Gere um vetor de 8 números e inverte-o: troque o 1º com o último, o 2º com o penúltimo, e
+assim por diante.
+
+//4.
+
+var vetor = [];
+
+var auxiliar;
+
+para (var i = 0; i < 8; i = i + 1) {
+    vetor[i] = aleatório_entre(0, 100);
+}
+
+escreva(vetor);
+
+para (var i = 0; i < 4; i = i + 1) {
+
+    auxiliar = vetor[i];
+    
+    vetor[i] = vetor[7 - i];
+    
+    vetor[7 - i] = auxiliar;
+}
+
+escreva(vetor);
+
+
+5° Gere um vetor S de 6 números e uma variável A. Mostre o produto de cada elemento de S
+por A.
+
+// 5.
+
+var S = [];
+var A = [0];
+var produto = [];
+
+A[0] = aleatório_entre(0, 10);
+escreva(A);
+
+para (var i = 0; i < 6; i = i + 1){
+  
+  S[i] = aleatório_entre(1, 10);
+  produto[i] = S[i] * A[0];
+}
+
+escreva(produto);
+
+
+6° Gere dois vetores de 10 posições e crie um terceiro com a multiplicação dos elementos de
+mesmo índice.
+
+// 6.
+
+var vetor_1 = [];
+var vetor_2 = [];
+var produto = [];
+
+para(var i = 0; i < 10; i = i + 1){
+  
+  vetor_1[i] = aleatório_entre(1, 20);
+  vetor_2[i] = aleatório_entre(1, 20);
+  
+  produto[i] = vetor_1[i] * vetor_2[i];
+}
+
+escreva(vetor_1);
+escreva(vetor_2);
+
+escreva(produto);
+
+
+7° Gere um vetor de 10 números e mostre os 3 menores valores.
+
+// 7.
+
+var vetor = [];
+var l = 0;
+var i = 0;
+var menor = [];
+var troca = 0;
+
+para(i = 0; i < 10; i = i + 1){
+  
+  vetor[i] = aleatório_entre(1, 20);
+}
+
+escreva(vetor);
+
+para (i = 0; i < 10; i = i + 1){
+  
+  para(l = 0; l < 10; l = l + 1){
+    
+    se(vetor[i] < vetor[l]){
+      
+      troca = vetor[i];
+      vetor[i] = vetor[l];
+      vetor[l] = troca;
+      }
+   }
+}
+
+menor[0] = vetor[0];
+menor[1] = vetor[1];
+menor[2] = vetor[2];
+
+escreva(menor);
+
+
+
+8° Gere um vetor de 30 inteiros e crie um segundo vetor trocando os valores nulos por 1.
+Mostre os dois.
+
+// 8.
+
+var vetor = [];
+var troca = 1;
+
+para(var i = 0; i < 10; i = i + 1){
+  
+  vetor[i] = aleatório_entre(-10, 10);
+}
+
+escreva(vetor);
+
+para(var i = 0; i < 10; i = i + 1){
+  
+  se(vetor[i] == 0){
+    
+    vetor[i] = troca;
+  }
+}
+
+escreva(vetor);
+
+
+
+9°Gere um vetor de 20 números e mostre cada valor distinto e quantas vezes ele aparece.
+
+// 9.
+
+var vetor_1 = [];
+var quantidade;
+
+para (var i = 0; i < 20; i = i + 1){
+  
+  vetor_1[i] = aleatório_entre(0, 20);
+}
+
+escreva(vetor_1);
+
+para(var i = 0; i < 20; i = i + 1){
+  
+  quantidade = 1;
+  
+  escreva("Número: " + texto(vetor_1[i]));
+  
+  para(var l = i + 1; l < 20; l = l + 1){
+    
+    se(vetor_1[i] == vetor_1[l]){
+      
+      quantidade = quantidade + 1;
+    }
+  }
+
+escreva(texto(quantidade));
+}
+
+
+
+10° Gere um vetor de 50 números (positivos e negativos) e mostre depois somente os positivos.
+
+
+
+
+var vetor = [];
+var tamanho = 0;
+var i = 0;
+var j = 0;
+var auxiliar = 0; 
+
+para(var i = 0; i < tamanho - 1; i = i + 1){
+  
+  tamanho = aleatório_entre(1, 101);
+}  
+
+escreva("Vetor Original");
+escreva(vetor);
+    
+para(var j = 0; j < tamanho - 1; i = i + 1){
+      
+    se(vetor[j] > vetor[j + 1]){
+        
+      var auxiliar = vetor[j];
+        
+      vetor[j] = vetor[i + 1];
+        
+      vetor[j + 1] = auxiliar;
+      
+    }
+  }
+  
+escreva("Vetor Ordenado");
+escreva(vetor);
+
+09/09
+var vetor = [70, 40, 50, 20];
+var numero = tamanho(vetor);
+var i;
+var j; 
+var temp;
+
+para(i = 0; i < numero; i = i + 1){
+  
+  temp = vetor[i];
+  j = i;
+  
+  enquanto(j > 0 e temp < vetor[j - 1]){
+    
+    vetor[j] = vetor[j - 1];
+    j = j - 1;
+  }
+  vetor[j] = temp;
+}
+
+
+var vetor = [4, 2, 3, 1];
+var i;
+var numero = tamanho(vetor);
+var auxiliar =  [];
+var vetor_ordenado = [];
+
+var K = 0;
+para (i = 0; i < numero; i = i + 1){
+
+  se(vetor[i] > K){
+    
+    K = vetor[i];
+  }
+}
+
+para(i = 0; i <= K; i = i + 1){
+  
+  auxiliar[i] = 0;
+}
+
+var j = 0;
+para (i = 0; i <= K; i = i + 1){
+  
+  var temp = auxiliar[i];
+  
+  enquanto(temp > 0){
+    
+    vetor_ordenado[j] = i;
+    j = j + 1;
+    temp = temp - 1;
+  }
+}

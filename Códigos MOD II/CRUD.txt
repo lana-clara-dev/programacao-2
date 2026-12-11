@@ -1,0 +1,414 @@
+#============================================================
+
+# Menu de Lista (CRUD) em Python
+
+# Inserir, Consultar, Excluir, Ordenar, Maior, Menor, Mostrar
+
+# ============================================================
+
+# Padrão das mensagens:
+
+#   Leitura:  "Digite ...: "
+
+#   Sucesso:  "[OK] ..."
+
+#   Erro:     "[ERRO] ..."
+
+#   Aviso:    "[AVISO] ..."
+
+#   Após cada operação, mostramos "Lista atual: [...]"
+
+
+
+numeros = []
+
+
+
+# ---------- Carga inicial ----------
+
+print("===== CARGA INICIAL =====")
+
+print("Digite 5 números inteiros para começar.")
+
+for i in range(5):
+
+    num_lido = int(input(f"Digite o número {i + 1}: "))
+
+    numeros.append(num_lido)
+
+print("[OK] Lista criada!")
+
+print("Lista atual:", numeros)
+
+
+
+# ---------- Menu principal ----------
+
+while True:
+
+    print()
+
+    print("========== MENU ==========")
+
+    print("1 | Inserir")
+
+    print("2 | Consultar")
+
+    print("3 | Excluir")
+
+    print("4 | Ordenar")
+
+    print("5 | Maior")
+
+    print("6 | Menor")
+
+    print("7 | Mostrar todos")
+
+    print("0 | Sair")
+
+    print("==========================")
+
+    op = input("Digite a opção: ")
+
+
+
+    # ----- 1 | Inserir -----
+
+    if op == "1":
+
+        num_lido = int(input("Digite o número para inserir: "))
+
+        numeros.append(num_lido)          # append() adiciona no final
+
+        print(f"[OK] O número {num_lido} foi inserido.")
+
+        print("Lista atual:", numeros)
+
+
+
+    # ----- 2 | Consultar -----
+
+    elif op == "2":
+
+        num_lido = int(input("Digite o número para consultar: "))
+
+        if num_lido in numeros:           # 'in' responde True ou False
+
+            posicao = numeros.index(num_lido)   # index() devolve a posição
+
+            print(f"[OK] O número {num_lido} está na posição {posicao}.")
+
+        else:
+
+            print(f"[AVISO] O número {num_lido} não está na lista.")
+
+        print("Lista atual:", numeros)
+
+
+
+    # ----- 3 | Excluir -----
+
+    elif op == "3":
+
+        print("Excluir por: 1 - Valor   2 - Posição")
+
+        r = int(input("Digite a opção: "))
+
+
+
+        if r == 1:
+
+            num_lido = int(input("Digite o número para excluir: "))
+
+            if num_lido in numeros:       # remove() dá erro se não existir
+
+                numeros.remove(num_lido)  # remove a primeira ocorrência
+
+                print(f"[OK] O número {num_lido} foi excluído.")
+
+            else:
+
+                print(f"[AVISO] O número {num_lido} não está na lista.")
+
+
+
+        elif r == 2:
+
+            pos_lida = int(input("Digite a posição para excluir: "))
+
+            if pos_lida >= 0 and pos_lida < len(numeros):   # posição existe?
+
+                num_excluido = numeros.pop(pos_lida)        # pop() remove e devolve
+
+                print(f"[OK] O número {num_excluido} da posição {pos_lida} foi excluído.")
+
+            else:
+
+                print(f"[AVISO] A posição {pos_lida} não existe na lista.")
+
+
+
+        else:
+
+            print("[ERRO] Opção inválida.")
+
+
+
+        print("Lista atual:", numeros)
+
+
+
+    # ----- 4 | Ordenar -----
+
+    elif op == "4":
+
+        print("Ordenar em: 1 - Crescente   2 - Decrescente")
+
+        r = int(input("Digite a opção: "))
+
+
+
+        if r == 1:
+
+            numeros.sort()                # sort() ordena a própria lista
+
+            print("[OK] Lista ordenada em ordem crescente.")
+
+        elif r == 2:
+
+            numeros.sort(reverse=True)    # reverse=True inverte a ordem
+
+            print("[OK] Lista ordenada em ordem decrescente.")
+
+        else:
+
+            print("[ERRO] Opção inválida.")
+
+
+
+        print("Lista atual:", numeros)
+
+
+
+    # ----- 5 | Maior -----
+
+    elif op == "5":
+
+        if len(numeros) > 0:              # max() dá erro em lista vazia
+
+            print(f"[OK] O maior número é {max(numeros)}.")
+
+        else:
+
+            print("[AVISO] A lista está vazia.")
+
+        print("Lista atual:", numeros)
+
+
+
+    # ----- 6 | Menor -----
+
+    elif op == "6":
+
+        if len(numeros) > 0:
+
+            print(f"[OK] O menor número é {min(numeros)}.")
+
+        else:
+
+            print("[AVISO] A lista está vazia.")
+
+        print("Lista atual:", numeros)
+
+
+
+    # ----- 7 | Mostrar todos -----
+
+    elif op == "7":
+
+        print("Lista atual:", numeros)
+
+        print(f"Quantidade de números: {len(numeros)}")
+
+
+
+    # ----- 0 | Sair -----
+
+    elif op == "0":
+
+        print("Encerrando o programa. Até logo!")
+
+        break
+
+
+
+    # ----- Opção inexistente -----
+
+    else:
+
+        print("[ERRO] Opção inválida. Escolha uma opção do menu.")
+
+
+print("===== Matriz 3 x 3 =====")
+
+matriz = []
+
+while True:
+
+    print()
+
+    print("========== MENU ==========")
+
+    print("1 | Preencher ")
+
+    print("2 | Mostrar")
+
+    print("3 | Buscar")
+
+    print("4 | Alterar")
+
+    print("5 | Deletar")
+
+    print("6 | Soma Diagonal Principal")
+
+    print("7 | Soma Diagonal Secundaria")
+    
+    print("8 | Soma duas Diagonais")
+
+    print("0 | Sair")
+
+    print("==========================")
+
+    op = input("Digite a opção: ")
+
+
+
+    # ----- 1 | Preencher -----
+
+    if op == "1":
+        matriz = []
+
+        for i in range(3):
+            linha = []
+
+            for j in range(3):
+                x = int(input("Digite um número: "))
+                linha.append(x)
+
+            matriz.append(linha)
+        
+
+    # ----- 2 | Mostrar -----
+
+    elif op == "2":
+        
+        if len(matriz) == 0:
+           
+            print("Preencha a matriz primeiro.")
+        
+        else:
+            for linha in matriz:
+            
+                print(linha)
+
+    # ----- 3 | Buscar -----
+
+    elif op == "3":
+        
+        if len(matriz) != 3:
+            print("Preencha a matriz primeiro.")
+
+        else:
+            
+            i = int(input("Digite a linha: "))
+            j = int(input("Digite a coluna: "))
+
+            print(f"Número escolhido: {matriz[i][j]}")
+
+
+    # ----- 4 | Alterar -----
+
+    elif op == "4":
+        
+        i = int(input("Digite a linha: "))
+        j = int(input("Digite a coluna: "))
+        x = int(input("Digite um novo número: "))
+        
+        matriz[i][j] = x
+        
+        for linha in matriz:
+            
+                print(linha)
+
+    # ----- 5 | Deletar -----
+
+    elif op == "5":
+        
+        i = int(input("Digite a linha: "))
+        j = int(input("Digite a coluna: "))
+        
+        matriz[i][j] = None
+            
+        for linha in matriz:
+            print(linha)
+        
+
+    # ----- 6 | Soma Diagonal Principal -----
+
+    elif op == "6":
+
+        soma_principal = 0
+        
+        for i in range(3):
+            
+            if matriz[i][i] is not None:
+            
+                soma_principal += matriz[i][i]
+            
+        print(f"Soma D. principal = {soma_principal}")
+
+
+    # ----- 7 | Soma Diagonal Secundaria -----
+
+    elif op == "7":
+        
+        soma_secundaria = 0
+        
+        for i in range(3):
+            
+            if matriz[i][i] is not None:
+            
+                soma_secundaria += matriz[i][2 - i]
+            
+        print(f"Soma D. Secundaria = {soma_secundaria}")
+        
+    elif op == "8":
+
+        soma_diagonais = 0
+        
+        soma_diagonais = soma_principal + soma_secundaria
+        
+        print(f"Soma duas Diagonais = {soma_diagonais}")
+        
+
+    # ----- 0 | Sair -----
+
+    elif op == "0":
+
+        print("Encerrando o programa.")
+
+        break
+
+
+
+    # ----- Opção inexistente -----
+
+    else:
+
+        print("Opção inválida. Escolha uma opção do menu.")
+
+
+
+
+
+
