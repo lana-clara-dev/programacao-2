@@ -1,0 +1,81 @@
+import json
+
+with open("nome.txt", "w", encoding="utf-8") as arquivo:
+    arquivo.write("Olá")
+
+
+import json
+
+with open("nome.txt", "r", encoding="utf-8") as arquivo:
+    print(arquivo.read())
+
+
+
+import json
+
+nome = "Lana Clara"
+
+with open("nomes.txt", "a", encoding="utf-8") as arquivo:
+    arquivo.write(nome)
+
+
+
+import json
+
+nome = input("Digite um nome: ")
+idade = int(input("Digite a idade: "))
+
+with open("cadastro.txt", "a", encoding = "utf-8") as arquivo:
+    arquivo.write(f"{nome} tem {idade} anos \n")
+
+
+
+import json
+
+frutas = [ "Maça", "Pêssego", "Ameixa"]
+
+with open("frutas.txt", "w", encoding="utf-8") as arquivo:
+    for fruta in frutas:
+        arquivo.write(fruta + "\n")
+
+
+import json
+
+cores = [ "Rosa", "Roxo", "Azul"]
+
+with open("cores.txt", "w", encoding="utf-8") as arquivo:
+    for cor in sorted(cores):
+        arquivo.write(cor + "\n")
+
+
+
+missoes = []
+
+while True:
+    cidade = input("Cidade (ou sair): ")
+
+    if cidade == "sair":
+        break
+
+    dinheiro = int(input("Dinheiro: "))
+
+    missao = {
+        "cidade": cidade,
+        "dinheiro": dinheiro
+    }
+
+    missoes.append(missao)
+
+
+total = 0
+
+with open("missoes.txt", "w", encoding="utf-8") as arquivo:
+
+    for missao in missoes:
+        arquivo.write(f"{missao['cidade']}: {missao['dinheiro']}\n")
+
+        total += missao["dinheiro"]
+
+    arquivo.write(f"Total: {total}\n")
+
+print("Arquivo salvo com", len(missoes), "missões")
